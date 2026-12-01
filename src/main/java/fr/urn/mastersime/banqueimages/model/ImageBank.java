@@ -3,6 +3,7 @@ package fr.urn.mastersime.banqueimages.model;
 import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.File;
 
 public class ImageBank {
 
@@ -52,5 +53,33 @@ public class ImageBank {
     }
 
     return selectedImages;
+    }
+
+    public void loadImages(String directoryPath) {
+
+    File directory = new File(directoryPath);
+    File[] folders = directory.listFiles();
+    if (folders != null) {
+        for (File folder : folders) {
+            if (folder.isDirectory()) {
+                ImageCategory category =
+                    new ImageCategory(folder.getName());
+                File[] files = folder.listFiles();
+                if (files != null) {
+                    for (File file : files) {
+                        if (file.isFile()) {
+                            Image image = new Image(
+                                file.getName(),
+                                "images/" + folder.getName()
+                                    + "/" + file.getName()
+                            );
+                            category.addImage(image);
+                        }
+                    }
+                }
+                this.addCategory(category);
+            }
+        }
+    }
 }
 }
