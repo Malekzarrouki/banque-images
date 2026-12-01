@@ -18,7 +18,7 @@ public class FrontController extends HttpServlet {
     private GalleryService galleryService;
 
     @Inject
-    private RandomGalleryCommand randomGalleryCommand;
+    private Command command;
 
     @Override
     public void init() throws ServletException {
@@ -34,7 +34,7 @@ public class FrontController extends HttpServlet {
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response)
             throws ServletException, IOException {
-        String page = randomGalleryCommand.execute(request);
+        String page = command.execute(request);
         request.getRequestDispatcher(page).forward(request, response);
     }
 }
