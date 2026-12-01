@@ -18,4 +18,16 @@ public class ImageBank {
     public void addCategory(ImageCategory category) {
         this.categories.add(category);
     }
+
+    public List<Image> getImagesByCategory(String categoryName) {
+
+    for (ImageCategory category : categories) {
+
+        if (category.getName().equals(categoryName)) {
+            return category.getImages();
+        }
+    }
+
+    return new ArrayList<>();
+}
 }
