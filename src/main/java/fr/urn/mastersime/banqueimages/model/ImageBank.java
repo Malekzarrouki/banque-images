@@ -4,7 +4,9 @@ import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.File;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class ImageBank {
 
     private List<ImageCategory> categories;
