@@ -29,6 +29,10 @@
 
     <h2>Galerie aléatoire</h2>
 
+    <a href="${pageContext.request.contextPath}/?page=select">
+    <button type="button">Personnalisé</button>
+    </a>
+
     <div class="gallery">
 
         <%
