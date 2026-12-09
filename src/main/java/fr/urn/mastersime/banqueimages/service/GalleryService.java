@@ -15,6 +15,9 @@ public class GalleryService {
     public List<Image> getRandomImages(int number) {
         return imageBank.getRandomImages(number);
     }
+    public List<Image> getRandomImagesByCategory(String categoryName, int number) {
+    return imageBank.getRandomImagesByCategory(categoryName, number);
+    }
     public void loadImages(String directoryPath) {
     imageBank.loadImages(directoryPath);
     }
