@@ -57,6 +57,26 @@ public class ImageBank {
     return selectedImages;
     }
 
+    public List<Image> getRandomImagesByCategory(String categoryName, int number) {
+
+    List<Image> images =
+        new ArrayList<>(getImagesByCategory(categoryName));
+
+    List<Image> selectedImages = new ArrayList<>();
+
+    if (number <= 0 || number > images.size()) {
+        return selectedImages;
+    }
+
+    Collections.shuffle(images);
+
+    for (int i = 0; i < number; i++) {
+        selectedImages.add(images.get(i));
+    }
+
+    return selectedImages;
+    }
+
     public void loadImages(String directoryPath) {
 
     File directory = new File(directoryPath);
